@@ -33,3 +33,15 @@ variable "enable_sp_aks_roles" {
   default     = false
   description = "Assign the service principal its AKS roles (false for the Part 4 failure test, true for Part 5)"
 }
+
+variable "user_object_id" {
+  type        = string
+  default     = ""
+  description = "Object ID of the personal Entra account used for Part 6 troubleshooting"
+}
+
+variable "enable_user_admin" {
+  type        = bool
+  default     = false
+  description = "TEMPORARY: grant the personal user Cluster Admin to create the namespace"
+}

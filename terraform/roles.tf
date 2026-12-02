@@ -26,3 +26,10 @@ resource "azurerm_role_assignment" "sp_rbac_reader_cluster" {
   role_definition_name = "Azure Kubernetes Service RBAC Reader"
   principal_id         = azuread_service_principal.sp.object_id
 }
+
+resource "azurerm_role_assignment" "user_cluster_admin" {
+  count                = var.enable_user_admin ? 1 : 0
+  scope                = azurerm_kubernetes_cluster.aks.id
+  role_definition_name = "Azure Kubernetes Service RBAC Cluster Admin"
+  principal_id         = var.user_object_id
+}
